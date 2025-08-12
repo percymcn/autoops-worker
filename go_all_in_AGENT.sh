@@ -1,3 +1,5 @@
+CURL="curl -fsSL"
+command -v curl >/dev/null 2>&1 || CURL="docker run --rm curlimages/curl:8.9.1 -fsSL"
 #!/usr/bin/env bash
 set -euo pipefail
 # GO ALL IN — AGENT MODE (containers only)
@@ -53,7 +55,7 @@ STATUS_SVC="${STATUS_SVC:-http://status_site:8083}"
 say(){ printf "\n\033[1;36m>>> %s\033[0m\n" "$*"; }
 warn(){ printf "\033[1;33m[warn]\033[0m %s\n" "$*"; }
 
-api_raw(){ curl -fsSL -H "Authorization: Bearer ${CF_API_TOKEN}" -H "Content-Type: application/json" "$@"; }
+api_raw(){  -H "Authorization: Bearer ${CF_API_TOKEN}" -H "Content-Type: application/json" "$@"; }
 do_api(){ if [ "$DRY_RUN" = "1" ]; then echo "[DRY_RUN] curl $*"; else api_raw "$@"; fi }
 do_system(){ if [ "$DRY_RUN" = "1" ]; then echo "[DRY_RUN] $*"; else eval "$*"; fi }
 
