@@ -1,4 +1,6 @@
 CURL="curl -fsSL"
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${PATH:-}
+if ! command -v docker >/dev/null 2>&1; then echo "[fatal] docker not in PATH: $PATH" >&2; exit 127; fi
 command -v curl >/dev/null 2>&1 || CURL="docker run --rm curlimages/curl:8.9.1 -fsSL"
 #!/usr/bin/env bash
 set -euo pipefail
