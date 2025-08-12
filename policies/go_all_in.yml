@@ -1,0 +1,22 @@
+id: go-all-in
+description: Stand up the full multi-service stack + Cloudflare via containers only (agent-safe).
+repo: https://github.com/percymcn/autoops-worker.git
+branch: main
+deploy: bash go_all_in_AGENT.sh
+size: big
+env_required:
+  - CF_API_TOKEN
+  - DOMAINS
+env_optional:
+  - DEFAULT_API_KEY
+  - VECTOR_ID
+  - TELEGRAM_BOT_TOKEN
+  - TELEGRAM_CHAT_ID
+  - SLACK_WEBHOOK_URL
+  - EXISTING_TUNNEL_ID
+  - RUN_SERVICES
+  - DRY_RUN
+notes:
+  - First domain in DOMAINS is used as PRIMARY_DOMAIN for public URLs.
+  - Cloudflared runs inside a container; no systemd/apt required.
+  - CNAMEs created: hub, tradelocker, true4x, content, brief, status.
